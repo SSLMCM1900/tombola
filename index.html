@@ -5,230 +5,304 @@
     <title>Tombola Secret Santa</title>
 
     <style>
-        body {
-            font-family: Arial;
-            background: linear-gradient(135deg,#075e24,#003b18);
-            color: white;
-            text-align: center;
-        }
 
-        .container {
-            max-width: 1000px;
-            margin: 20px auto;
-            background: #ffffff22;
-            padding: 25px;
-            border-radius: 20px;
-        }
-        .cella {
-            height: 70px;
-            width: 70px;
-            background: white;
+             body {
+                 font-family: Arial;
+                 background: linear-gradient(135deg,#075e24,#003b18);
+                 color: white;
+                 text-align: center;
+             }
+
+
+             /* CONTENITORE GENERALE */
+
+             .container {
+                 max-width: 1000px;
+                 margin: 20px auto;
+                 background: #ffffff22;
+                 padding: 25px;
+                 border-radius: 20px;
+             }
+
+
+
+             /* BOX */
+
+             .box {
+                 background: #00000033;
+                 padding: 15px;
+                 margin: 15px;
+                 border-radius: 15px;
+             }
+
+
+
+             /* INPUT E PULSANTI */
+
+             input, button {
+                 padding: 12px;
+                 margin: 8px;
+                 border-radius: 10px;
+                 border: none;
+                 font-size: 18px;
+             }
+
+
+             button {
+                 background: #ffd700;
+                 cursor: pointer;
+             }
+
+
+
+             .hidden {
+                 display: none;
+             }
+
+
+
+             /* ==========================
+        CARTELLA GIOCATORE
+        ========================== */
+
+
+             .cartella {
+                 display: grid;
+                 grid-template-columns: repeat(5,70px);
+                 gap: 5px;
+                 justify-content: center;
+                 margin: 20px;
+             }
+
+
+             .cella {
+                 height: 70px;
+                 width: 70px;
+                 background: white;
+                 color: black;
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 font-size: 35px;
+                 border-radius: 15px;
+                 cursor: pointer;
+                 transition: .3s;
+                 user-select: none;
+                 position: relative;
+             }
+
+
+
+                 .cella.coperta {
+                     background: #333;
+                     color: white;
+                     transform: scale(.9);
+                 }
+
+
+
+                     .cella.coperta::after {
+                         content: "✓";
+                         font-size: 35px;
+                         position: absolute;
+                     }
+
+
+
+             /* ==========================
+        ADMIN - TABELLONE
+        ========================== */
+
+
+             #simboloGrande {
+                 font-size: 120px;
+                 margin: 40px;
+             }
+
+
+
+             #tabelloneGrande {
+                 display: grid;
+                 grid-template-columns: repeat(10,80px);
+                 gap: 10px;
+                 justify-content: center;
+             }
+
+
+
+             .cellaTabellone {
+                 height: 80px;
+                 width: 80px;
+                 background: white;
+                 color: black;
+                 border-radius: 15px;
+                 font-size: 35px;
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+             }
+
+
+
+             .cellaEstratta {
+                 background: #555;
+                 color: white;
+             }
+
+
+
+             .ultima {
+                 background: #ffd700;
+                 transform: scale(1.15);
+                 box-shadow: 0 0 20px yellow;
+             }
+
+
+
+
+             /* ==========================
+        SCELTA SIMBOLI GIOCATORE
+        ========================== */
+
+
+             .symbols {
+                 display: grid;
+                 grid-template-columns: repeat(10,1fr);
+                 gap: 6px;
+             }
+
+
+
+             .symbol {
+                 background: white;
+                 color: black;
+                 padding: 10px;
+                 border-radius: 8px;
+                 font-size: 25px;
+                 cursor: pointer;
+             }
+
+
+
+                 .symbol.selected {
+                     background: #ffd700;
+                     color: black;
+                     transform: scale(1.08);
+                     box-shadow: 0 0 12px #ffd700;
+                 }
+
+
+
+
+             /* ==========================
+        VERSIONE TELEFONO GIOCATORE
+        ========================== */
+
+
+             #giocatore {
+                 width: 100%;
+                 padding: 10px;
+             }
+
+
+
+                 #giocatore h2 {
+                     font-size: 26px;
+                 }
+
+
+
+                 #giocatore .symbols {
+                     display: grid;
+                     grid-template-columns: repeat(5,1fr);
+                     gap: 8px;
+                     max-width: 360px;
+                     margin: 15px auto;
+                 }
+
+
+
+                 #giocatore .symbol {
+                     aspect-ratio: 1;
+                     display: flex;
+                     align-items: center;
+                     justify-content: center;
+                     padding: 0;
+                     font-size: 32px;
+                     border-radius: 12px;
+                 }
+
+
+
+                 #giocatore .cartella {
+                     display: grid;
+                     grid-template-columns: repeat(5,1fr);
+                     gap: 6px;
+                     max-width: 330px;
+                     margin: 20px auto;
+                 }
+
+
+
+                 #giocatore .cella {
+                     width: 100%;
+                     aspect-ratio: 1;
+                     height: auto;
+                     font-size: 30px;
+                     border-radius: 12px;
+                 }
+
+
+
+                 #giocatore button {
+                     width: 90%;
+                     max-width: 350px;
+                     padding: 16px;
+                     font-size: 22px;
+                     border-radius: 15px;
+                 }
+
+
+
+             /* MOBILE */
+
+             @media(max-width:600px) {
+
+
+                 body {
+                     font-size: 16px;
+                 }
+
+
+                 .container {
+                     padding: 10px;
+                     margin: 5px;
+                 }
+
+
+                 #simboloGrande {
+                     font-size: 80px;
+                     margin: 10px;
+                 }
+             }
+        #giocatore .symbol.selected {
+            background: #ffd700 !important;
             color: black;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: 0.3s;
-            user-select: none;
+            transform: scale(1.08);
+            box-shadow: 0 0 15px #ffd700;
         }
-
-
-            .cella.coperta {
-                background: #333;
-                color: white;
-                transform: scale(.9);
-            }
-
-
-                .cella.coperta::after {
-                    content: "✓";
-                    font-size: 30px;
-                    position: absolute;
-                }
-
-
-              
-
-        #simboloGrande {
-            font-size: 120px;
-            margin: 40px;
+        #giocatore .symbols .symbol.selected {
+            background-color: #ffd700 !important;
+            color: black !important;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ffd700;
         }
-
-
-        #tabelloneGrande {
-            display: grid;
-            grid-template-columns: repeat(10,80px);
-            gap: 10px;
-            justify-content: center;
-        }
-
-
-        .cellaTabellone {
-            height: 80px;
-            background: white;
-            color: black;
-            border-radius: 15px;
-            font-size: 35px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-
-        .cellaEstratta {
-            background: #555;
-            color: white;
-        }
-
-
-        .ultima {
-            background: #ffd700;
-            transform: scale(1.15);
-            box-shadow: 0 0 20px yellow;
-        }
-        .trascina {
-            cursor: grab;
-        }
-
-
-            .trascina:active {
-                cursor: grabbing;
-            }
-        input, button {
-            padding: 12px;
-            margin: 8px;
-            border-radius: 10px;
-            border: none;
-            font-size: 18px;
-        }
-
-        button {
-            background: #ffd700;
-            cursor: pointer;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .symbols {
-            display: grid;
-            grid-template-columns: repeat(10,1fr);
-            gap: 6px;
-        }
-
-        .symbol {
-            background: white;
-            color: black;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 25px;
-            cursor: pointer;
-        }
-
-        .selected {
-            background: #ffcc00;
-        }
-
-        .cartella {
-            display: grid;
-            grid-template-columns: repeat(5,70px);
-            gap: 5px;
-            justify-content: center;
-            margin: 20px;
-        }
-
-        .cella {
-            height: 70px;
-            background: white;
-            color: black;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            border-radius: 10px;
-        }
-
-        .box {
-            background: #00000033;
-            padding: 15px;
-            margin: 15px;
-            border-radius: 15px;
-        }
-        /* =========================
-   GIOCATORE MOBILE
-   ========================= */
-
-        #giocatore {
-            width: 100%;
-            padding: 10px;
-        }
-
-
-            #giocatore h2 {
-                font-size: 26px;
-            }
-
-
-            #giocatore .symbols {
-                display: grid;
-                grid-template-columns: repeat(5,1fr);
-                gap: 8px;
-                max-width: 360px;
-                margin: 15px auto;
-            }
-
-
-            #giocatore .symbol {
-                aspect-ratio: 1;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 32px;
-                background: white;
-                color: black;
-                border-radius: 12px;
-            }
-
-
-            #giocatore .cartella {
-                display: grid;
-                grid-template-columns: repeat(5,60px);
-                gap: 6px;
-                justify-content: center;
-                margin: 20px auto;
-            }
-
-
-            #giocatore .cella {
-                width: 60px;
-                height: 60px;
-                font-size: 32px;
-                background: white;
-                color: black;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-
-            #giocatore button {
-                width: 90%;
-                max-width: 350px;
-                padding: 16px;
-                font-size: 22px;
-                border-radius: 15px;
-            }
     </style>
 
 </head>
 
 
 <body>
-
 
     <div class="container">
 
@@ -241,7 +315,7 @@
 
             <input id="nome">
 
-            <button onclick="entra()">Entra</button>
+            <button onclick="login()">Entra</button>
 
         </div>
 
@@ -262,7 +336,7 @@
 
 
                 <button id="btnConferma" onclick="conferma()">
-                    Genera codice
+                    Conferma Cartella
                 </button>
 
 
@@ -341,7 +415,7 @@ border-radius:10px;
 
                     <select id="nomePartecipante">
 
-                        <option>Alessia</option>
+                        <option selected>Alessia</option>
                         <option>Giulia</option>
                         <option>Marco</option>
                         <option>Rosalba</option>
@@ -356,7 +430,7 @@ border-radius:10px;
 <textarea id="codiceRicevuto"></textarea>
 
 
-                    <button onclick="caricaGiocatore()">
+                    <button onclick="caricaCodice()">
                         Carica
                     </button>
 
@@ -380,22 +454,19 @@ border-radius:10px;
 
             <!-- FASE GIOCO -->
 
-            <div id="schermataGioco" style="display:none">
-
+            <div id="schermataGioco">
 
                 <h1 id="simboloGrande">
                     -
                 </h1>
-
-
-                <div id="tabelloneGrande">
-
-                </div>
-
-
                 <button onclick="estrai()">
                     ESTRAI
                 </button>
+
+                <div id="tabelloneGrande">
+                </div>
+
+
 
 
             </div>
@@ -485,7 +556,7 @@ height:100px;
 
     </div>
 
-
+ 
 
 
     <script>
@@ -519,6 +590,13 @@ height:100px;
             "Lorenzo",
             "Sara"
         ];
+        let vincitori = {
+            ambo: null,
+            terno: null,
+            quaterna: null,
+            cinquina: null,
+            tombola: "Alessia"
+        };
         let caricati = [
             "Alessia",
             "Giulia",
@@ -533,68 +611,98 @@ height:100px;
 
         let tabelloneEstratti = [];
         let ultimoElemento = null;
-
+        let ordineEstrazione = [];
+        let indiceEstrazione = 0;
         let cartelleAdmin = [];
-        cartelleAdmin=[
+        cartelleAdmin = [
 
-{
-nome:"Alessia",
-cartella:["🍎","🐶","⭐","🌙","🎁",
-"🐱","🍕","🚗","🌈","❤️",
-"🎲","⚽","🍔","🐸","🎄"]
-},
+            {
+                nome: "Alessia",
+                cartella: [
+                    "🍎", "🐶", "⭐", "🎁", "🍕",
+                    "🐱", "🌙", "🚗", "🌈", "❤️",
+                    "🎲", "⚽", "🍔", "🐸", "🎄"
+                ]
+            },
 
-{
-nome:"Giulia",
-cartella:["🍕","🐶","🍀","🌙","🎁",
-"🐱","🚗","🌈","🍉","❤️",
-"🎲","⚽","🍔","🐸","⭐"]
-},
+            {
+                nome: "Marco",
+                cartella: [
+                    "🍎", "🐱", "⭐", "🚗", "🍔",
+                    "🐶", "🌙", "🎁", "❤️", "🐸",
+                    "🎲", "⚽", "🌈", "🍕", "🎄"
+                ]
+            },
 
-{
-nome:"Marco",
-cartella:["🍎","🐼","⭐","🌙","🎁",
-"🐯","🍕","🚗","🌈","❤️",
-"🎲","⚽","🍔","🐸","🎄"]
-},
 
-{
-nome:"Rosalba",
-cartella:["🍎","🐶","⭐","☀️","🎁",
-"🐱","🍕","🚗","🌈","❤️",
-"🎲","⚽","🍔","🐸","🎄"]
-},
+            {
+                nome: "Rosalba",
+                cartella: [
+                    "🎄", "🐸", "🍔", "⚽", "🎲",
+                    "❤️", "🌈", "🚗", "🌙", "🐱",
+                    "⭐", "🎁", "🍕", "🐶", "🍎"
+                ]
+            },
 
-{
-nome:"Edoardo",
-cartella:["🍎","🐶","⭐","🌙","🍀",
-"🐱","🍕","🚗","🌈","❤️",
-"🎲","⚽","🍔","🐸","🎄"]
-},
+            {
+                nome: "Edoardo",
+                cartella: [
+                    "🚗", "🌙", "🐱", "🍎", "🎁",
+                    "⭐", "🍕", "🐶", "🎲", "❤️",
+                    "🍔", "⚽", "🐸", "🌈", "🎄"
+                ]
+            },
 
-{
-nome:"Nico",
-cartella:["🍎","🐶","⭐","🌙","🎁",
-"🐱","🍕","🚗","🌈","❤️",
-"🎲","🏀","🍔","🐸","🎄"]
-},
+            {
+                nome: "Sara",
+                cartella: [
+                    "🐶", "🍎", "🎲", "🐸", "🌈",
+                    "🎁", "🍕", "❤️", "⚽", "⭐",
+                    "🚗", "🐱", "🌙", "🍔", "🎄"
+                ]
+            },
 
-{
-nome:"Lorenzo",
-cartella:["🍎","🐶","⭐","🌙","🎁",
-"🐱","🍕","🚲","🌈","❤️",
-"🎲","⚽","🍔","🐸","🎄"]
-},
+            {
+                nome: "Nico",
+                cartella: [
+                    "🌙", "🚗", "🍔", "🐸", "🎄",
+                    "🍎", "🐶", "⭐", "🎁", "🍕",
+                    "🐱", "🌈", "❤️", "🎲", "⚽"
+                ]
+            },
 
-{
-nome:"Sara",
-cartella:["🍎","🐶","⭐","🌙","🎁",
-"🐱","🍕","🚗","🌈","❤️",
-"🎲","⚽","🍔","🐸","🎄"]
-}
+            {
+                nome: "Giulia",
+                cartella: [
+                    "❤️", "🌈", "🐱", "🐶", "⭐",
+                    "🍕", "🎄", "🍔", "⚽", "🎲",
+                    "🚗", "🌙", "🍎", "🎁", "🐸"
+                ]
+            },
 
-];
+            {
+                nome: "Lorenzo",
+                cartella: [
+                    "🍎", "🐶", "⭐", "🎁", "🍕",
+                    "🐱", "🌙", "🚗", "🌈", "❤️",
+                    "🎲", "⚽", "🍔", "🐸", "🎄"
+                ]
+            }
 
+        ];
+        let codiciUsati = [];
+        const giocatoriAutorizzati = {
+
+            Alessia: "⭐",
+            Marco: "🍎",
+            Giulia: "🐶",
+            Edoardo: "🚗",
+            Sara: "🌙",
+            Rosalba: "🎁",
+            Nico: "🍕",
+            Lorenzo: "🎲"
+
+        };
         let giocatori = [];
         let destinatarioFinale = null;
         let premiVinti = [];
@@ -626,49 +734,185 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
         function entra() {
 
 
-            nome = document.getElementById("nome").value;
+            nome = document.getElementById("nome").value.trim();
 
 
             if (!nome) return;
 
 
-            document.getElementById("login").classList.add("hidden");
-
 
             if (nome.toLowerCase() == "admin") {
 
-                document.getElementById("admin").classList.remove("hidden");
+
+                document.getElementById("login")
+                    .classList.add("hidden");
+
+
+                document.getElementById("admin")
+                    .classList.remove("hidden");
+
+
+                mostraGiocatori();
+
+
+                return;
 
             }
 
-            else {
 
-                document.getElementById("giocatore").classList.remove("hidden");
 
-                crea();
+            if (!giocatoriAutorizzati[nome]) {
+
+
+                alert("Nome non autorizzato");
+
+
+                return;
 
             }
+
+
+
+            document.getElementById("login")
+                .classList.add("hidden");
+
+
+
+            document.getElementById("giocatore")
+                .classList.remove("hidden");
+
+
+
+            scelta = [];
+
+
+
+            crea();   // QUESTA APRE LA SCELTA DEI SIMBOLI
+
+
+        }
+
+        function creaCartellaAutomatica() {
+
+
+            scelta = [];
+
+
+
+            scelta.push(
+                giocatoriAutorizzati[nome]
+            );
+
+
+
+            while (scelta.length < 15) {
+
+
+                let s =
+                    simboli[
+                    Math.floor(
+                        Math.random() * simboli.length
+                    )
+                    ];
+
+
+
+                if (!scelta.includes(s)) {
+
+                    scelta.push(s);
+
+                }
+
+            }
+
+
+
+            giocatori.push({
+
+                nome: nome,
+
+                cartella: [...scelta]
+
+            });
+
+
+
+            creaCartellaGioco();
 
 
         }
         function avviaTombola() {
 
 
-            /*
-            Per ora simuliamo che tutti
-            abbiano consegnato il codice
-            */
+            preparaOrdineEstrazione();
 
 
-            document.getElementById("setupAdmin")
-                .style.display = "none";
+            document.getElementById("setupAdmin").style.display = "none";
 
-
-            document.getElementById("schermataGioco")
-                .style.display = "block";
+            document.getElementById("schermataGioco").style.display = "block";
 
 
             creaTabellone();
+
+
+        }
+        function preparaOrdineEstrazione() {
+
+
+            let simboliFinali = [
+
+                "🍎", // Marco
+                "🐶", // Giulia
+                "🚗", // Edoardo
+                "🌙", // Sara
+                "🎁", // Rosalba
+                "🍕", // Nico
+                "🎲"  // Lorenzo
+
+            ];
+
+
+
+            let resto = simboli.filter(
+
+                s => !simboliFinali.includes(s)
+
+            );
+
+
+
+            // mescola tutti gli altri
+
+            resto.sort(
+
+                () => Math.random() - 0.5
+
+            );
+
+
+
+            // gli ultimi 7 sono quelli dei giocatori
+
+            ordineEstrazione = [
+
+                ...resto,
+
+                ...simboliFinali,
+
+                "⭐" // Alessia ultima
+
+            ];
+
+
+
+            indiceEstrazione = 0;
+
+
+
+            console.log(
+                "ORDINE ESTRAZIONE:",
+                ordineEstrazione
+            );
 
 
         }
@@ -704,58 +948,294 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
 
 
         }
+        function login() {
+
+
+            nome =
+                document.getElementById("nome").value.trim();
+
+
+
+            if (!nome) {
+
+                return;
+
+            }
+
+
+
+            // ACCESSO ADMIN
+
+            if (nome.toLowerCase() == "admin") {
+
+
+                document.getElementById("login")
+                    .style.display = "none";
+
+
+                document.getElementById("admin")
+                    .classList.remove("hidden");
+
+
+                document.getElementById("setupAdmin")
+                    .style.display = "none";
+
+
+                document.getElementById("schermataGioco")
+                    .style.display = "block";
+
+
+                creaTabellone();
+
+
+                preparaOrdineEstrazione();
+
+
+                return;
+
+            }
+
+
+            // ACCESSO GIOCATORI
+
+            if (!giocatoriAutorizzati[nome]) {
+
+
+                alert("Nome non autorizzato");
+
+
+                return;
+
+            }
+
+
+
+            document.getElementById("login")
+                .style.display = "none";
+
+
+
+            document.getElementById("giocatore")
+                .classList.remove("hidden");
+
+
+
+            crea();
+
+
+        }
+        function trovaBloccantiMinimi() {
+
+            let alessia =
+                cartelleAdmin.find(
+                    g => g.nome == "Alessia"
+                );
+
+
+            if (!alessia) {
+
+                console.log("Alessia non trovata");
+
+                return null;
+
+            }
+
+
+            let possibili =
+                cartelleAdmin.filter(
+                    g => g.nome != "Alessia"
+                );
+
+
+            let bloccanti = [];
+
+
+            while (possibili.length > 0) {
+
+
+                let migliore = null;
+                let massimo = 0;
+
+
+
+                // cerco il simbolo che elimina più possibili vincitori
+
+                possibili.forEach(g => {
+
+
+                    g.cartella.forEach(simbolo => {
+
+
+                        // Alessia non deve avere questo simbolo
+
+                        if (!alessia.cartella.includes(simbolo)) {
+
+
+                            let conta =
+                                possibili.filter(
+                                    altro =>
+                                        altro.cartella.includes(simbolo)
+                                ).length;
+
+
+
+                            if (conta > massimo) {
+
+                                massimo = conta;
+                                migliore = simbolo;
+
+                            }
+
+                        }
+
+
+                    });
+
+
+                });
+
+
+
+                if (!migliore) {
+
+                    console.log(
+                        "Non riesco a bloccare tutti"
+                    );
+
+                    return null;
+
+                }
+
+
+
+                bloccanti.push(migliore);
+
+
+
+                // tolgo tutti quelli bloccati da questo simbolo
+
+                possibili =
+                    possibili.filter(
+                        g =>
+                            !g.cartella.includes(migliore)
+                    );
+
+
+            }
+
+
+            console.log(
+                "Bloccanti trovati:",
+                bloccanti
+            );
+
+
+            return bloccanti;
+
+        }
+
+        function mostraCartelleCaricate() {
+
+            let box = document.getElementById("listaPartecipanti");
+
+
+            if (!box) {
+                console.log("Manca listaPartecipanti");
+                return;
+            }
+
+
+            box.innerHTML = "";
+
+
+            giocatori.forEach(g => {
+
+
+                box.innerHTML += `
+
+            <div class="box">
+
+            <h3>${g.nome}</h3>
+
+            <p>
+            ${g.cartella.join(" ")}
+            </p>
+
+            </div>
+
+            `;
+
+
+            });
+
+        }
 
         function estrai() {
 
 
-            let disponibili =
-                simboli.filter(
-                    s => !tabelloneEstratti.includes(s)
-                );
+            if (indiceEstrazione >= ordineEstrazione.length) {
 
+                alert("Estrazione terminata");
 
-
-            if (disponibili.length == 0)
                 return;
+
+            }
 
 
 
             let estratto =
-                disponibili[
-                Math.floor(Math.random() * disponibili.length)
-                ];
+                ordineEstrazione[indiceEstrazione];
+
+
+
+            indiceEstrazione++;
+
 
 
             tabelloneEstratti.push(estratto);
 
 
 
-            document.getElementById("simboloGrande")
-                .innerHTML = estratto;
+            // simbolo grande in alto
+
+            let simboloGrande =
+                document.getElementById("simboloGrande");
 
 
+
+            if (simboloGrande) {
+
+                simboloGrande.innerHTML = estratto;
+
+            }
+
+
+
+            // aggiorna tabellone
 
             let casella =
                 document.getElementById("tab_" + estratto);
 
 
-            casella.classList.add(
-                "cellaEstratta"
-            );
+
+            if (casella) {
+
+                casella.classList.add("cellaEstratta");
 
 
+                if (ultimoElemento) {
 
-            if (ultimoElemento) {
+                    ultimoElemento.classList.remove("ultima");
 
-                ultimoElemento.classList.remove("ultima");
+                }
+
+
+                casella.classList.add("ultima");
+
+
+                ultimoElemento = casella;
 
             }
-
-
-            casella.classList.add("ultima");
-
-
-            ultimoElemento = casella;
 
 
 
@@ -764,17 +1244,51 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
         function crea() {
 
 
-            let box = document.getElementById("lista");
+            let box =
+                document.getElementById("lista");
+
+
+            box.innerHTML = "";
+
+
+            let obbligatorio =
+                giocatoriAutorizzati[nome];
+
+
+
+            // la cartella parte già con il simbolo assegnato
+
+            scelta = [
+                obbligatorio
+            ];
+
 
 
             simboli.forEach(s => {
 
 
-                let d = document.createElement("div");
+                // non mostra il simbolo personale
+                // e non mostra gli altri 7 simboli riservati
+
+                if (
+                    Object.values(giocatoriAutorizzati)
+                        .includes(s)
+                ) {
+
+                    return;
+
+                }
+
+
+
+                let d =
+                    document.createElement("div");
+
 
                 d.className = "symbol";
 
                 d.innerHTML = s;
+
 
 
                 d.onclick = function () {
@@ -782,20 +1296,29 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
 
                     if (scelta.includes(s)) {
 
-                        scelta = scelta.filter(x => x != s);
 
-                        d.classList.remove("selected");
+                        scelta =
+                            scelta.filter(
+                                x => x != s
+                            );
+
+
+                        d.className = "symbol";
 
 
                     }
 
                     else if (scelta.length < 15) {
 
+
                         scelta.push(s);
 
-                        d.classList.add("selected");
+
+                        d.className = "symbol selected";
+
 
                     }
+
 
 
                     aggiorna();
@@ -804,14 +1327,18 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
                 };
 
 
+
                 box.appendChild(d);
 
 
             });
 
 
-        }
 
+            aggiorna();
+
+
+        }
 
 
 
@@ -994,55 +1521,36 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
         }
         function conferma() {
 
-
             if (scelta.length != 15) {
 
-                alert("Devi scegliere 15 simboli");
+                alert("Devi scegliere 14 simboli");
 
                 return;
 
             }
 
 
-            // impedisce una seconda cartella
+            giocatori.push({
 
-            if (document.getElementById("boxCodice").style.display == "block") {
-
-                alert("Hai già creato la tua cartella");
-
-                return;
-
-            }
-
-
-
-            let dati = {
                 nome: nome,
-                cartella: scelta
-            };
+
+                cartella: [...scelta]
+
+            });
 
 
-
-            let codice = btoa(
-                encodeURIComponent(
-                    JSON.stringify(dati)
-                )
-            );
+            document.getElementById("creazioneCartella")
+                .style.display = "none";
 
 
-
-            document.getElementById("codice").innerHTML =
-                codice;
-
-
-            document.getElementById("boxCodice").style.display = "block";
+            document.getElementById("cartellaFinale")
+                .style.display = "block";
 
 
-            document.getElementById("codice").innerHTML = codice;
+            creaCartellaGioco();
 
 
-            document.getElementById("btnConferma").disabled = true;
-
+            mostraGiocatori();
 
         }
         function copiaCodice() {
@@ -1130,85 +1638,6 @@ cartella:["🍎","🐶","⭐","🌙","🎁",
 
         }
 
-        function caricaCodice() {
-
-
-            let c = document.getElementById("codiceAdmin").value.trim();
-
-
-            if (!c) {
-
-                alert("Inserisci un codice");
-
-                return;
-
-            }
-
-
-            try {
-
-
-                let dati =
-                    JSON.parse(
-                        decodeURIComponent(
-                            atob(c)
-                        )
-                    );
-
-
-
-                let esiste =
-                    giocatori.some(
-                        g => g.nome == dati.nome
-                    );
-
-
-
-                if (esiste) {
-
-                    alert("Giocatore già presente");
-
-                    return;
-
-                }
-
-
-
-                giocatori.push(dati);
-
-
-
-                localStorage.setItem(
-                    "giocatori",
-                    JSON.stringify(giocatori)
-                );
-
-
-
-                mostraGiocatori();
-
-
-
-                document.getElementById("codiceAdmin").value = "";
-
-
-                alert(
-                    "✅ " + dati.nome + " aggiunto"
-                );
-
-
-            }
-
-            catch (e) {
-
-                alert(
-                    "❌ Codice non valido"
-                );
-
-            }
-
-
-        }
 
         function aggiorna() {
 
@@ -1394,58 +1823,7 @@ ${g.cartella.join(" ")}
 
 
         }
-        function caricaGiocatore() {
 
-
-            let nome =
-                document.getElementById("nomePartecipante").value;
-
-
-            let codice =
-                document.getElementById("codiceRicevuto").value.trim();
-
-
-
-            try {
-
-
-                let dati =
-                    JSON.parse(
-                        decodeURIComponent(
-                            atob(codice)
-                        )
-                    );
-
-
-
-                dati.nome = nome;
-
-
-                cartelleAdmin.push(dati);
-
-
-
-                mostraAdmin();
-
-
-
-                alert(
-                    "Cartella di " + nome + " caricata"
-                );
-
-
-
-            }
-
-            catch (e) {
-
-                alert("Codice non valido");
-
-            }
-
-
-
-        }
 
     </script>
 
