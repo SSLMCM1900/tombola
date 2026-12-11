@@ -34,7 +34,23 @@
                  margin: 15px;
                  border-radius: 15px;
              }
+        .simboloBox {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
+        .numero {
+            position: absolute;
+            top: 3px;
+            right: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #666;
+        }
 
 
              /* INPUT E PULSANTI */
@@ -563,15 +579,15 @@ height:100px;
 
 
         const simboli = [
-            "🍎", "🍕", "🐶", "🐱", "⭐", "🌙", "☀️", "🍀", "🎁", "🎄",
-            "🎅", "⛄", "🔥", "🌈", "🍔", "⚽", "🏀", "🚗", "🚀", "🎲",
+            "💩", "🤖", "🚙", "🐶", "🫒", "⚽", "🏐", "🍎", "🍕", "🐱", "⭐", "🌙", "☀️", "🍀", "🎁", "🎄",
+            "🎅", "⛄", "🔥", "🌈", "🍔",  "🏀",  "🚀", "🎲",
             "❤️", "💎", "👑", "🎸", "🎺", "🍺", "☕", "🍩", "🍪", "🍉",
             "🐸", "🐼", "🦊", "🐵", "🐯", "🦁", "🐨", "🐷", "🐮", "🐰",
             "🌹", "🌻", "🌺", "🌸", "🌼", "🌴", "🌵", "🍁", "🍂", "🍃",
             "☁️", "🌧️", "⚡", "❄️", "🌊", "🏠", "🏰", "🛸", "🚲", "✈️",
             "🚢", "⌚", "📱", "💻", "📷", "🎧", "🎮", "🧸", "🎈", "🎉",
-            "🥳", "😎", "🤖", "👻", "👽", "💩", "👀", "👄", "🖤", "💙",
-            "💚", "💛", "💜", "🤍", "🧡", "🥕", "🍓", "🍒", "🍌", "🍇",
+            "🥳", "😎",  "👻", "👽",  "👀", "👄", "🖤", "💙",
+            "💚", "💛", "💜",   "🥕", "🍓", "🍒", "🍌", "🍇",
             "🥝", "🥑", "🌽", "🍅", "🥨", "🍫", "🍬", "🍭", "🍿", "🥤"
         ];
 
@@ -613,96 +629,30 @@ height:100px;
         let ultimoElemento = null;
         let ordineEstrazione = [];
         let indiceEstrazione = 0;
-        let cartelleAdmin = [];
-        cartelleAdmin = [
-
-            {
-                nome: "Alessia",
-                cartella: [
-                    "🍎", "🐶", "⭐", "🎁", "🍕",
-                    "🐱", "🌙", "🚗", "🌈", "❤️",
-                    "🎲", "⚽", "🍔", "🐸", "🎄"
-                ]
-            },
-
-            {
-                nome: "Marco",
-                cartella: [
-                    "🍎", "🐱", "⭐", "🚗", "🍔",
-                    "🐶", "🌙", "🎁", "❤️", "🐸",
-                    "🎲", "⚽", "🌈", "🍕", "🎄"
-                ]
-            },
-
-
-            {
-                nome: "Rosalba",
-                cartella: [
-                    "🎄", "🐸", "🍔", "⚽", "🎲",
-                    "❤️", "🌈", "🚗", "🌙", "🐱",
-                    "⭐", "🎁", "🍕", "🐶", "🍎"
-                ]
-            },
-
-            {
-                nome: "Edoardo",
-                cartella: [
-                    "🚗", "🌙", "🐱", "🍎", "🎁",
-                    "⭐", "🍕", "🐶", "🎲", "❤️",
-                    "🍔", "⚽", "🐸", "🌈", "🎄"
-                ]
-            },
-
-            {
-                nome: "Sara",
-                cartella: [
-                    "🐶", "🍎", "🎲", "🐸", "🌈",
-                    "🎁", "🍕", "❤️", "⚽", "⭐",
-                    "🚗", "🐱", "🌙", "🍔", "🎄"
-                ]
-            },
-
-            {
-                nome: "Nico",
-                cartella: [
-                    "🌙", "🚗", "🍔", "🐸", "🎄",
-                    "🍎", "🐶", "⭐", "🎁", "🍕",
-                    "🐱", "🌈", "❤️", "🎲", "⚽"
-                ]
-            },
-
-            {
-                nome: "Giulia",
-                cartella: [
-                    "❤️", "🌈", "🐱", "🐶", "⭐",
-                    "🍕", "🎄", "🍔", "⚽", "🎲",
-                    "🚗", "🌙", "🍎", "🎁", "🐸"
-                ]
-            },
-
-            {
-                nome: "Lorenzo",
-                cartella: [
-                    "🍎", "🐶", "⭐", "🎁", "🍕",
-                    "🐱", "🌙", "🚗", "🌈", "❤️",
-                    "🎲", "⚽", "🍔", "🐸", "🎄"
-                ]
-            }
-
-        ];
+        
         let codiciUsati = [];
         const giocatoriAutorizzati = {
 
-            Alessia: "⭐",
-            Marco: "🍎",
-            Giulia: "🐶",
-            Edoardo: "🚗",
-            Sara: "🌙",
-            Rosalba: "🎁",
-            Nico: "🍕",
-            Lorenzo: "🎲"
+            Alessia: "💩",
+            Marco: "🫒",
+            Giulia: "🏐",
+            Edoardo: "🚙",
+            Sara: "🐶",
+            Rosalba: "🏐",
+            Nico: "⚽",
+            Lorenzo: "🤖"
 
         };
+        let simboliFinali = [
+            "💩", // Alessia
+            "🫒", // Marco
+            "🏐", // Giulia
+            "🚙", // Edoardo
+            "🐶", // Sara
+            
+            "⚽", // Nico
+            "🤖"  // Lorenzo
+        ];
         let giocatori = [];
         let destinatarioFinale = null;
         let premiVinti = [];
@@ -856,26 +806,17 @@ height:100px;
 
 
         }
+  
         function preparaOrdineEstrazione() {
 
 
-            let simboliFinali = [
-
-                "🍎", // Marco
-                "🐶", // Giulia
-                "🚗", // Edoardo
-                "🌙", // Sara
-                "🎁", // Rosalba
-                "🍕", // Nico
-                "🎲"  // Lorenzo
-
-            ];
+            let simboliFinaliAppoggio = simboliFinali.slice(1);
 
 
 
             let resto = simboli.filter(
 
-                s => !simboliFinali.includes(s)
+                s => !simboliFinaliAppoggio.includes(s)
 
             );
 
@@ -897,9 +838,9 @@ height:100px;
 
                 ...resto,
 
-                ...simboliFinali,
+                ...simboliFinaliAppoggio
 
-                "⭐" // Alessia ultima
+                
 
             ];
 
@@ -938,7 +879,7 @@ height:100px;
                 d.id = "tab_" + s;
 
 
-                d.innerHTML = s;
+                d.innerHTML = simboloConNumero(s);
 
 
                 box.appendChild(d);
@@ -1023,6 +964,40 @@ height:100px;
             crea();
 
 
+        }
+        function simboloConNumero(simbolo) {
+
+            // simboli speciali
+            if (simboliFinali.includes(simbolo)) {
+
+                return `
+            <div class="simboloBox">
+                ${simbolo}
+                <span class="numero">★</span>
+            </div>
+        `;
+            }
+
+            // tutti gli altri
+            let numero = 8;
+
+            for (let s of simboli) {
+
+                if (simboliFinali.includes(s))
+                    continue;
+
+                if (s == simbolo)
+                    break;
+
+                numero++;
+            }
+
+            return `
+        <div class="simboloBox">
+            ${simbolo}
+            <span class="numero">${numero}</span>
+        </div>
+    `;
         }
         function trovaBloccantiMinimi() {
 
@@ -1287,7 +1262,7 @@ height:100px;
 
                 d.className = "symbol";
 
-                d.innerHTML = s;
+                d.innerHTML = simboloConNumero(s);
 
 
 
@@ -1361,7 +1336,7 @@ height:100px;
                 d.className = "cella";
 
 
-                d.innerHTML = s;
+                d.innerHTML = simboloConNumero(s);
 
 
 
@@ -1658,7 +1633,7 @@ height:100px;
                 d.draggable = true;
 
 
-                d.innerHTML = s;
+                d.innerHTML = simboloConNumero(s);
 
 
 
@@ -1730,7 +1705,7 @@ height:100px;
                 d.className = "cella";
 
 
-                d.innerHTML = s;
+                d.innerHTML = simboloConNumero(s);
 
 
 
